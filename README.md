@@ -1,36 +1,147 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# نظام تقييم الموظفين
 
-## Getting Started
+نظام شامل لتحليل الشخصية الوظيفية وتوجيه الموظفين للوظائف المناسبة.
 
-First, run the development server:
+## المميزات
 
+- 🎯 **61 وظيفة** عبر 12 مجال مهني
+- 📝 **51 سؤال** مصمم علمياً (RIASEC, OCEAN, SJT)
+- 🔄 **تقييم تكيفي** - الأسئلة تتغير بناءً على الإجابات
+- 🛡️ **كشف عدم الجدية** - فخوص، تتبع الإجابات السريعة
+- 📊 **لوحة إدارة** متكاملة
+- 🌐 **عربي بالكامل** RTL
+- 🚀 **Next.js + Drizzle + SQLite**
+
+## المجالات المهنية
+
+### تقنية المعلومات والاتصالات
+مطور برمجيات، محلل أمن سيبراني، مهندس شبكات، محلل بيانات، مدير مشاريع تقنية، دعم فني، مهندس ضمان جودة، مصمم واجهات، مدير أنظمة
+
+### الإدارة والمكاتب
+مدير عام، مدير إدارة، مشرف إداري، سكرتير تنفيذي، منسق مكتب، موظف استقبال، موظف خدمة عملاء
+
+### المالية والمحاسبة
+محاسب، مراجع مالي، محلل مالي، أمين صندوق، محاسب تكاليف، أخصائي ضرائب، مدير مالي
+
+### الموارد البشرية
+مدير موارد بشرية، أخصائي توظيف، أخصائي تدريب، أخصائي رواتب، مسؤول علاقات موظفين
+
+### العقود والمشتريات
+مدير عقود، أخصائي مشتريات، مسؤول مناقصات، مراجع عقود، أخصائي مزايدات
+
+### التسويق والمبيعات
+مدير تسويق، أخصائي تسويق رقمي، مندوب مبيعات، مدير مبيعات، أخصائي علاقات عامة
+
+### الهندسة والصيانة
+مهندس مدني، مهندس كهربائي، مهندس ميكانيكي، فني صيانة، مشرف موقع
+
+### القانون والامتثال
+مستشار قانوني، أخصائي امتثال، مراجع عقود قانوني، مسؤول الشؤون القانونية
+
+### التعليم والتدريب
+مدرب، مصمم محتوى تعليمي، منسق تدريب، مشرف تعليمي
+
+### الصحة والسلامة
+أخصائي صحة وسلامة، مفتش سلامة، مسؤول إدارة المخاطر
+
+### الجودة والتحسين
+مدير جودة، مراجع داخلي، أخصائي تحسين عمليات
+
+### اللوجستيات والنقل
+مدير مستودعات، منسق سلسلة إمداد، مسؤول شحن، مراقب مخزون
+
+## التشغيل المحلي
+
+### المتطلبات
+- Node.js 18+
+- npm أو yarn
+
+### التثبيت
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd ~/code/employee-assessment
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### إعداد قاعدة البيانات
+```bash
+npx drizzle-kit push
+npx tsx src/db/seed.ts
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### تشغيل التطوير
+```bash
+npm run dev
+```
+افتح: http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### تشغيل Docker (محلي)
+```bash
+docker-compose up
+```
 
-## Learn More
+## النشر على fly.io
 
-To learn more about Next.js, take a look at the following resources:
+### متطلبات
+- حساب على fly.io (سجل مجاناً في fly.io)
+- flyctl CLI مثبت
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### النشر السريع
+```bash
+./deploy-fly.sh
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### النشر اليدوي
+```bash
+# تسجيل الدخول
+flyctl auth login
 
-## Deploy on Vercel
+# إنشاء التطبيق
+flyctl apps create employee-assessment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# إنشاء وحدة التخزين
+flyctl volumes create employee-assessment-data --region jnb --size 1gb
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# النشر
+flyctl deploy
+```
+
+### بعد النشر
+1. افتح الرابط: `https://employee-assessment.fly.dev`
+2. اذهب إلى `/admin/init` لإنشاء مفتاح الإدارة
+3. احفظ المفتاح في مكان آمن
+4. استخدمه للدخول إلى `/admin/dashboard`
+
+## لوحة الإدارة
+
+### الوصول
+- الرابط: `/admin/dashboard`
+- مطلوب مفتاح الدخول (يُنشأ مرة واحدة)
+
+### الميزات
+- 📊 نظرة عامة - إحصائيات وتوزيع الوظائف
+- 📋 إدارة الأسئلة - فلترة، تفعيل/تعطيل، حذف
+- 💼 إدارة الوظائف - تعديل السمات المطلوبة
+- 📈 استعراض النتائج - تفاصيل لكل موظف
+- 🖨️ طباعة التقارير - للداشبورد والنتائج
+
+## الأمان
+
+- مفتاح الإدارة يُنشأ مرة واحدة
+- تشفير كلمة المرور (SHA-256)
+- HTTPS على fly.io
+- حماية ضد حقن SQL (Drizzle ORM)
+- فحص مصداقية الإجابات
+
+## المطور
+
+- المسار: `~/code/employee-assessment`
+- التقنيات: Next.js 16, Drizzle ORM, better-sqlite3, Tailwind CSS
+- الحجم المتوقع للصورة Docker: ~150MB
+
+## الترخيص
+
+ملك للمؤسسة - للاستخدام الداخلي فقط
+
+---
+
+**طور بواسطة Hermes Agent** 🤖

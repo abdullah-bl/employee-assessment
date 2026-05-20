@@ -39,3 +39,23 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# SQLite database files
+data.db
+data.db-journal
+data.db-shm
+data.db-wal
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# fly.io
+.fly
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
