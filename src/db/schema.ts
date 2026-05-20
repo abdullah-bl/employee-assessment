@@ -25,7 +25,7 @@ export const questions = sqliteTable('questions', {
   difficulty: integer('difficulty').notNull().$defaultFn(() => 2), // 1-5
   options: text('options', { mode: 'json' }).notNull().$defaultFn(() => []),
   scoringWeights: text('scoring_weights', { mode: 'json' }).notNull().$defaultFn(() => ({})),
-  nextQuestionMap: text('next_question_map', { mode: 'json' }).$defaultFn(() => null),
+  nextQuestionMap: text('next_question_map', { mode: 'json' }),
   isActive: integer('is_active', { mode: 'boolean' }).notNull().$defaultFn(() => true),
   orderNum: integer('order_num').notNull().$defaultFn(() => 0),
 });
@@ -34,9 +34,9 @@ export const assessments = sqliteTable('assessments', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   employeeId: integer('employee_id').references(() => employees.id).notNull(),
   status: text('status').notNull().$defaultFn(() => 'in_progress'), // 'in_progress', 'completed'
-  currentQuestionId: integer('current_question_id').$defaultFn(() => null),
+  currentQuestionId: integer('current_question_id'),
   startedAt: integer('started_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
-  completedAt: integer('completed_at', { mode: 'timestamp' }).$defaultFn(() => null),
+  completedAt: integer('completed_at', { mode: 'timestamp' }),
 });
 
 export const answers = sqliteTable('answers', {

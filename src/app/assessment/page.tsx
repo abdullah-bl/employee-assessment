@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { TOTAL_QUESTIONS } from '@/lib/assessment-config';
 
 interface Option { text: string; weights: Record<string, number> }
 interface Question { id: number; text: string; type: string; category: string; difficulty: number; options: Option[] }
@@ -8,14 +9,12 @@ interface Question { id: number; text: string; type: string; category: string; d
 const categoryLabels: Record<string, string> = {
   interest: 'الاهتمامات',
   personality: 'الشخصية',
-  cognitive: 'التفكير',
-  situational: 'المواقف',
-  credibility: '',
+  cognitive: 'المواقف المهنية',
 };
 
 export default function AssessmentPage() {
   const [question, setQuestion] = useState<Question | null>(null);
-  const [progress, setProgress] = useState({ current: 0, total: 25 });
+  const [progress, setProgress] = useState({ current: 0, total: TOTAL_QUESTIONS });
   const [selected, setSelected] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);

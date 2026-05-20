@@ -1,10 +1,9 @@
 import { db } from '@/db';
-import { answers, questions, assessments } from '@/db/schema';
-import { eq, and, asc, sql } from 'drizzle-orm';
+import { answers, questions } from '@/db/schema';
+import { eq, and, asc } from 'drizzle-orm';
+import { CATEGORY_ORDER, QUESTIONS_PER_CATEGORY, TOTAL_QUESTIONS } from '@/lib/assessment-config';
 
-const CATEGORY_ORDER = ['interest', 'personality', 'cognitive', 'situational', 'credibility'];
-const QUESTIONS_PER_CATEGORY = 10;
-const TOTAL_QUESTIONS = 50;
+const CATEGORY_SEQUENCE: string[] = [...CATEGORY_ORDER];
 
 interface Question {
   id: number;
@@ -56,20 +55,20 @@ export async function getNextQuestion(
   let categoryQuestionCount = 0;
 
   if (!currentCategoryId) {
-    targetCategory = CATEGORY_ORDER[0];
+    targetCategory = CATEGORY_SEQUENCE[0];
   } else {
     // Count answered questions in current category
     const currentCatQuestions = (byCategory[currentCategoryId] || []).map((q) => q.id);
     categoryQuestionCount = currentCatQuestions.filter((id) => answeredIds.has(id)).length;
 
-    if (categoryQuestionCount >= QUESTIONS_PER_CATEGORY) {
+    if (categoryQuestionCount >= (QUESTIONS_PER_CATEGORY[currentCategoryId] ?? TOTAL_QUESTIONS)) {
       // Move to next category
-      const currentIdx = CATEGORY_ORDER.indexOf(currentCategoryId);
+      const currentIdx = CATEGORY_SEQUENCE.indexOf(currentCategoryId);
       const nextIdx = currentIdx + 1;
-      if (nextIdx >= CATEGORY_ORDER.length) {
+      if (nextIdx >= CATEGORY_SEQUENCE.length) {
         return null; // All categories done
       }
-      targetCategory = CATEGORY_ORDER[nextIdx];
+      targetCategory = CATEGORY_SEQUENCE[nextIdx];
     } else {
       targetCategory = currentCategoryId;
     }
@@ -82,9 +81,9 @@ export async function getNextQuestion(
 
   if (categoryQuestions.length === 0) {
     // No more questions in this category, try next
-    const currentIdx = CATEGORY_ORDER.indexOf(targetCategory);
-    for (let i = currentIdx + 1; i < CATEGORY_ORDER.length; i++) {
-      const nextCatQuestions = (byCategory[CATEGORY_ORDER[i]] || [])
+    const currentIdx = CATEGORY_SEQUENCE.indexOf(targetCategory);
+    for (let i = currentIdx + 1; i < CATEGORY_SEQUENCE.length; i++) {
+      const nextCatQuestions = (byCategory[CATEGORY_SEQUENCE[i]] || [])
         .filter((q) => !answeredIds.has(q.id))
         .sort((a, b) => a.orderNum - b.orderNum);
       if (nextCatQuestions.length > 0) {

@@ -5,12 +5,18 @@
 
 FROM node:20-alpine AS base
 
-# Install dependencies only when needed
+# Install all dependencies (including devDependencies) for the build
 FROM base AS deps
 RUN apk add --no-cache python3 make g++
 WORKDIR /app
 COPY package.json package-lock.json* ./
-RUN npm ci --only=production && \
+RUN npm ci && \
+    ARCH="$(node -p "process.arch")" && \
+    LIGHTNINGCSS_VERSION="$(node -p "JSON.parse(require('fs').readFileSync('node_modules/lightningcss/package.json','utf8')).version")" && \
+    OXIDE_VERSION="$(node -p "JSON.parse(require('fs').readFileSync('node_modules/@tailwindcss/oxide/package.json','utf8')).version")" && \
+    npm install --no-save \
+      "lightningcss-linux-${ARCH}-musl@${LIGHTNINGCSS_VERSION}" \
+      "@tailwindcss/oxide-linux-${ARCH}-musl@${OXIDE_VERSION}" && \
     npm cache clean --force
 
 # Build the application
@@ -20,24 +26,17 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
-# Production runner - minimal size
+# Production runner - standalone output only (no full node_modules copy)
 FROM base AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
-# Create non-root user
 RUN addgroup -g 1001 -S nodejs && \
     adduser -S nextjs -u 1001
 
-# Copy necessary files
-COPY --from=deps /app/node_modules ./node_modules
-COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
-# Set proper permissions
-RUN mkdir -p /app/data && \
-    chown -R nextjs:nodejs /app
+RUN mkdir -p /app/data && chown nextjs:nodejs /app/data
 
 USER nextjs
 

@@ -7,19 +7,17 @@ app = "employee-assessment"
 [build]
   dockerfile = "Dockerfile"
 
-[deploy]
-  release_command = "npx drizzle-kit push"
-
 [env]
   PORT = "3000"
   NODE_ENV = "production"
+  DATA_DIR = "/app/data"
 
 # ═══════════════════════════════════════════════════
 # Storage volumes - for SQLite database persistence
-# Create with: fly volumes create employee-assessment-data --region jnb
+# Create with: fly volumes create vol_v3ggn7pny5ej93w4 --region jnb
 # ═══════════════════════════════════════════════════
 [[mounts]]
-  source = "employee-assessment-data"
+  source = "vol_v3ggn7pny5ej93w4"
   destination = "/app/data"
 
 # ═══════════════════════════════════════════════════
@@ -33,6 +31,10 @@ app = "employee-assessment"
     port = 80
     handlers = ["http"]
 
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
   [[services.http_checks]]
     interval = "15s"
     timeout = "10s"
@@ -43,7 +45,7 @@ app = "employee-assessment"
 # ═══════════════════════════════════════════════════
 # Scaling (adjust as needed)
 # ═══════════════════════════════════════════════════
-[[services.concurrency]]
+[services.concurrency]
   type = "requests"
   hard_limit = 25
   soft_limit = 20

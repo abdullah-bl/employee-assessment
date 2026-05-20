@@ -3,6 +3,7 @@ import { db } from '@/db';
 import { employees, assessments, answers } from '@/db/schema';
 import { eq, and, desc } from 'drizzle-orm';
 import { getFirstQuestion } from '@/lib/adaptive';
+import { TOTAL_QUESTIONS } from '@/lib/assessment-config';
 
 export async function POST(request: NextRequest) {
   const { employeeNumber } = await request.json();
@@ -29,7 +30,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       assessmentId: assessment.id,
       question: firstQ,
-      progress: { current: answered.length, total: 25 },
+      progress: { current: answered.length, total: TOTAL_QUESTIONS },
       resumed: true,
     });
   }
@@ -46,7 +47,7 @@ export async function POST(request: NextRequest) {
   return NextResponse.json({
     assessmentId: newAssessment[0].id,
     question: firstQuestion,
-    progress: { current: 0, total: 25 },
+    progress: { current: 0, total: TOTAL_QUESTIONS },
     resumed: false,
     hasPreviousResult: completed.length > 0,
   });

@@ -4,6 +4,7 @@ import { answers, assessments, questions, results } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { getNextQuestion } from '@/lib/adaptive';
 import { calculateResults } from '@/lib/scoring';
+import { TOTAL_QUESTIONS } from '@/lib/assessment-config';
 
 export async function POST(request: NextRequest) {
   const { assessmentId, questionId, selectedOption, responseTimeMs } = await request.json();
@@ -50,7 +51,7 @@ export async function POST(request: NextRequest) {
   };
 
   // Check if done
-  if (answeredCount >= 25) {
+  if (answeredCount >= TOTAL_QUESTIONS) {
     const result = await completeAssessment();
     return NextResponse.json({ completed: true, result });
   }
@@ -65,6 +66,6 @@ export async function POST(request: NextRequest) {
 
   return NextResponse.json({
     nextQuestion,
-    progress: { current: answeredCount, total: 25 },
+    progress: { current: answeredCount, total: TOTAL_QUESTIONS },
   });
 }
