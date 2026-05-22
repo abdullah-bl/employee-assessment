@@ -47,7 +47,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-3 gap-4 mb-8">
         <div className="bg-white rounded-2xl border border-zinc-200 p-5">
           <div className="text-3xl font-bold">{totalAssessments}</div>
-          <div className="text-sm text-zinc-500 mt-1">إجمالي التقييمات</div>
+          <div className="text-sm text-zinc-500 mt-1">إجمالي التحاليل</div>
         </div>
         <div className="bg-white rounded-2xl border border-zinc-200 p-5">
           <div className="text-3xl font-bold">{avgCredibility}%</div>

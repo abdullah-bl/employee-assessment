@@ -191,7 +191,7 @@ function ResultView({ result }: { result: any }) {
                 <polyline points="22 4 12 14.01 9 11.01"/>
               </svg>
             </div>
-            <h2 className="text-xl font-bold">اكتمل التقييم</h2>
+            <h2 className="text-xl font-bold">اكتمل التحليل</h2>
             <p className="text-zinc-500 text-sm mt-1">الرقم الوظيفي: {empNum}</p>
           </div>
 

@@ -43,7 +43,7 @@ export default function ResultPage() {
       <div className="w-full max-w-lg">
         <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm">
           <div className="text-center mb-6">
-            <h2 className="text-xl font-bold">نتيجة التقييم</h2>
+            <h2 className="text-xl font-bold">نتيجة التحليل</h2>
             <p className="text-zinc-500 text-sm mt-1">الرقم الوظيفي: {result?.employeeNumber}</p>
           </div>
 

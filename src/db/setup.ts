@@ -5,7 +5,7 @@ import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
 import { db, sqlite } from './index';
 import * as schema from './schema';
 import { ROLES } from './roles-data';
-import { QUESTIONS } from './questions-data';
+import { getQuestions } from './questions-loader';
 
 const MIGRATIONS_FOLDER = path.join('drizzle');
 const dataDir = process.env.DATA_DIR ?? 'data';
@@ -181,8 +181,9 @@ function seedIfEmpty() {
     })),
   ).run();
 
+  const qList = getQuestions();
   db.insert(schema.questions).values(
-    QUESTIONS.map((question, index) => ({
+    qList.map((question, index) => ({
       text: question.text,
       type: question.type,
       category: question.category,

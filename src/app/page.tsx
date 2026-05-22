@@ -69,7 +69,7 @@ export default function Home() {
               <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">تقييم الموظفين</h1>
+          <h1 className="text-2xl font-bold tracking-tight">التحليل الوظيفي</h1>
           <p className="text-zinc-500 mt-2 text-sm">تحليل الشخصية الوظيفية لتقنية المعلومات والاتصالات</p>
         </div>
 
@@ -91,7 +91,7 @@ export default function Home() {
             disabled={loading}
             className="w-full mt-4 bg-zinc-900 text-white py-3 rounded-xl font-medium hover:bg-zinc-800 transition disabled:opacity-50"
           >
-            {loading ? 'جاري التحميل...' : 'ابدأ التقييم'}
+            {loading ? 'جاري التحميل...' : 'ابدأ التحليل'}
           </button>
 
           <button
@@ -104,7 +104,7 @@ export default function Home() {
         </div>
 
           <p className="text-center text-xs text-zinc-400 mt-6">
-            يستغرق التقييم حوالي 15 دقيقة
+            يستغرق التحليل حوالي 15 دقيقة
           </p>
       </div>
     </div>
